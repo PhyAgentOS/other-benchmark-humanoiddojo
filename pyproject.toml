@@ -1,0 +1,35 @@
+[project]
+name = "forge-benchmark-humanoiddojo"
+version = "0.1.0"
+description = "Standalone HumanoidDojo Main40 benchmark node for PhyAgentOS Forge 1.x"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "dora-rs==0.4.1",
+    "forge-msgs==1.2.0",
+    "forge-tool[dora]==1.0.1",
+    "mujoco==3.3.1",
+    "onnxruntime>=1.19.0,<2.0.0",
+    "numpy>=1.26.4,<2.3.0",
+    "scipy>=1.13.0,<1.16.0",
+    "opencv-python-headless>=4.10.0,<4.12.0",
+    "pillow>=10.4.0,<14.0.0",
+    "pyarrow>=17.0.0,<20.0.0",
+    "pyyaml>=6.0.0",
+    "zstandard>=0.23.0",
+    "absl-py>=2.1.0",
+    "etils>=1.9.0",
+    "glfw>=2.7.0",
+    "PyOpenGL>=3.1.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "_core/tests", "bench_tool/tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

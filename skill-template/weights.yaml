@@ -1,0 +1,57 @@
+# HumanoidDojo Skill weights & external simulation assets manifest.
+# Weights paths are relative to HUMANOIDDOJO_WEIGHTS_DIR (default: ~/.PhyAgentOS/weights/humanoiddojo/).
+# Simulation scene/controller assets live under HUMANOIDDOJO_CACHE_DIR (default: ~/.PhyAgentOS/cache/humanoiddojo/).
+
+- weight_id: pi05-humanoiddojo-apartment
+  profile: pi05
+  role: checkpoint
+  family: pi05
+  paradigm: vla
+  benchmark: humanoiddojo
+  embodiment: unitree_g1_dex3
+  path: pi05_apartment_v3_lerobot
+  source:
+    kind: convert_openpi_orbax_pi05
+    repo_id: HumanoidLab/apartment_pi05
+    revision: 047f83c73c0b78d55653c659ad1ccf1667a54d93
+    archive: pi05_apartment_v3_20261130.tar.gz
+    sha256: 32ec6368a4ec5d187789bc2c6d711ba8bd9c3b4368bae102f0e68a0259a297cf
+    converter: scripts/convert_humanoiddojo_pi05.py
+  trained_on: "HumanoidDojo Apartment H01-H10 (500 episodes @ 50 Hz, 40,000 steps, batch 128, 8 GPUs), 43D pi05_43 joint state -> 78D SONIC64 + dual Dex3-1 hand targets, QUANTILES normalization, chunk_size=16, n_action_steps=10"
+  date: "2026-12-12"
+  released: true
+  notes: "Official HumanoidDojo Apartment Pi0.5 checkpoint published in OpenPI Orbax OCDBT format; converted on first run to native LeRobot 0.7 Pi0.5 bfloat16 safetensors (max_state_dim=80, max_action_dim=80, empty_cameras=2, discrete_state_input=True)."
+
+- weight_id: paligemma-3b-pt-224-tokenizer
+  profile: pi05
+  role: tokenizer
+  family: paligemma
+  paradigm: vla
+  benchmark: humanoiddojo
+  embodiment: unitree_g1_dex3
+  path: paligemma_3b_pt_224_tokenizer
+  source:
+    kind: huggingface
+    repo_id: google/paligemma-3b-pt-224
+    revision: 35e4f46485b4d07967e7e9935bc3786aad50687c
+    gated: true
+  date: "2024-09-21"
+  released: true
+  notes: "PaliGemma tokenizer files copied into pi05_apartment_v3_lerobot for offline HF_HUB_OFFLINE=1 inference."
+
+- weight_id: humanoiddojo-sim-assets
+  profile: shared
+  role: sim_assets
+  family: humanoiddojo
+  paradigm: sim
+  benchmark: humanoiddojo
+  embodiment: unitree_g1_dex3
+  path: ~/.PhyAgentOS/cache/humanoiddojo
+  source:
+    kind: huggingface_dataset
+    repo_id: HumanoidLab/HumanoidDojo-Scenes
+    revision: f6916967a7e07323915a7445bb669aa41fd1bd28
+    controllers_repo_id: nvidia/GEAR-SONIC
+  date: "2026-12-09"
+  released: true
+  notes: "Official HumanoidDojo Main40 MuJoCo 3.3.1 + Isaac Sim 5.1 OpenUSD scene archives and NVIDIA GEAR-SONIC ONNX whole-body controllers (~3.5 GB compressed), prepared via humanoiddojo_benchmark --prepare-resources."

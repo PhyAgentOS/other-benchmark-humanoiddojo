@@ -1,0 +1,43 @@
+# HumanoidDojo Main40 Benchmark Node configuration (PAOS Forge 1.x)
+benchmark: humanoiddojo
+suite: apartment
+suites:
+  - main40
+  - apartment
+  - office
+  - retail
+  - industry
+  - blm
+  - elm
+  - clm
+task_ids: [0]
+init_state_ids: [0]
+num_runs: 1
+max_steps: 600
+seed: 0
+
+policy_id: pi05_humanoiddojo
+send_instruction: true
+
+# State layout published on `proprio_state` (`JointState`):
+# - full46 (default): all 43 body/Dex3 hand joints + gravity_x/y/z
+# - pi05_43 / fastwam_43 / xr1_46
+state_preset: full46
+
+# Camera rendering backend:
+# - isaac: official Isaac Sim 5.1 RTX PathTracing (640x480 RGB, 5 Hz @ stride=10)
+# - mujoco: in-process MuJoCo 3.3.1 EGL offscreen renderer
+render_backend: isaac
+render_stride: 10
+isaac_gpu: 6
+camera_height: 480
+camera_width: 640
+camera_map:
+  image/ego_view: ego_view
+
+serve: true
+max_total_episodes: 800
+max_max_steps: 9000
+
+result_dir: results/humanoiddojo
+record_dir: videos/humanoiddojo

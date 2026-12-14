@@ -1,0 +1,147 @@
+mode: session_endpoint
+action_trigger: observation
+# Official HumanoidLab/apartment_pi05 (OpenPI Orbax 40k -> LeRobot 0.7 PI05Policy)
+# 43-D pi05_43 proprioception -> 78-D GEAR-SONIC64 + dual Dex3-1 hand targets (50 Hz control, 5 Hz replanning).
+
+state_joints:
+  - left_hip_pitch_joint
+  - left_hip_roll_joint
+  - left_hip_yaw_joint
+  - left_knee_joint
+  - left_ankle_pitch_joint
+  - left_ankle_roll_joint
+  - right_hip_pitch_joint
+  - right_hip_roll_joint
+  - right_hip_yaw_joint
+  - right_knee_joint
+  - right_ankle_pitch_joint
+  - right_ankle_roll_joint
+  - waist_yaw_joint
+  - waist_roll_joint
+  - waist_pitch_joint
+  - left_shoulder_pitch_joint
+  - left_shoulder_roll_joint
+  - left_shoulder_yaw_joint
+  - left_elbow_joint
+  - left_wrist_roll_joint
+  - left_wrist_pitch_joint
+  - left_wrist_yaw_joint
+  - left_hand_index_0_joint
+  - left_hand_index_1_joint
+  - left_hand_middle_0_joint
+  - left_hand_middle_1_joint
+  - left_hand_thumb_0_joint
+  - left_hand_thumb_1_joint
+  - left_hand_thumb_2_joint
+  - right_shoulder_pitch_joint
+  - right_shoulder_roll_joint
+  - right_shoulder_yaw_joint
+  - right_elbow_joint
+  - right_wrist_roll_joint
+  - right_wrist_pitch_joint
+  - right_wrist_yaw_joint
+  - right_hand_index_0_joint
+  - right_hand_index_1_joint
+  - right_hand_middle_0_joint
+  - right_hand_middle_1_joint
+  - right_hand_thumb_0_joint
+  - right_hand_thumb_1_joint
+  - right_hand_thumb_2_joint
+
+joints:
+  - {name: motion_token_0, mode: position}
+  - {name: motion_token_1, mode: position}
+  - {name: motion_token_2, mode: position}
+  - {name: motion_token_3, mode: position}
+  - {name: motion_token_4, mode: position}
+  - {name: motion_token_5, mode: position}
+  - {name: motion_token_6, mode: position}
+  - {name: motion_token_7, mode: position}
+  - {name: motion_token_8, mode: position}
+  - {name: motion_token_9, mode: position}
+  - {name: motion_token_10, mode: position}
+  - {name: motion_token_11, mode: position}
+  - {name: motion_token_12, mode: position}
+  - {name: motion_token_13, mode: position}
+  - {name: motion_token_14, mode: position}
+  - {name: motion_token_15, mode: position}
+  - {name: motion_token_16, mode: position}
+  - {name: motion_token_17, mode: position}
+  - {name: motion_token_18, mode: position}
+  - {name: motion_token_19, mode: position}
+  - {name: motion_token_20, mode: position}
+  - {name: motion_token_21, mode: position}
+  - {name: motion_token_22, mode: position}
+  - {name: motion_token_23, mode: position}
+  - {name: motion_token_24, mode: position}
+  - {name: motion_token_25, mode: position}
+  - {name: motion_token_26, mode: position}
+  - {name: motion_token_27, mode: position}
+  - {name: motion_token_28, mode: position}
+  - {name: motion_token_29, mode: position}
+  - {name: motion_token_30, mode: position}
+  - {name: motion_token_31, mode: position}
+  - {name: motion_token_32, mode: position}
+  - {name: motion_token_33, mode: position}
+  - {name: motion_token_34, mode: position}
+  - {name: motion_token_35, mode: position}
+  - {name: motion_token_36, mode: position}
+  - {name: motion_token_37, mode: position}
+  - {name: motion_token_38, mode: position}
+  - {name: motion_token_39, mode: position}
+  - {name: motion_token_40, mode: position}
+  - {name: motion_token_41, mode: position}
+  - {name: motion_token_42, mode: position}
+  - {name: motion_token_43, mode: position}
+  - {name: motion_token_44, mode: position}
+  - {name: motion_token_45, mode: position}
+  - {name: motion_token_46, mode: position}
+  - {name: motion_token_47, mode: position}
+  - {name: motion_token_48, mode: position}
+  - {name: motion_token_49, mode: position}
+  - {name: motion_token_50, mode: position}
+  - {name: motion_token_51, mode: position}
+  - {name: motion_token_52, mode: position}
+  - {name: motion_token_53, mode: position}
+  - {name: motion_token_54, mode: position}
+  - {name: motion_token_55, mode: position}
+  - {name: motion_token_56, mode: position}
+  - {name: motion_token_57, mode: position}
+  - {name: motion_token_58, mode: position}
+  - {name: motion_token_59, mode: position}
+  - {name: motion_token_60, mode: position}
+  - {name: motion_token_61, mode: position}
+  - {name: motion_token_62, mode: position}
+  - {name: motion_token_63, mode: position}
+  - {name: left_hand_thumb_0_joint, mode: position}
+  - {name: left_hand_thumb_1_joint, mode: position}
+  - {name: left_hand_thumb_2_joint, mode: position}
+  - {name: left_hand_index_0_joint, mode: position}
+  - {name: left_hand_index_1_joint, mode: position}
+  - {name: left_hand_middle_0_joint, mode: position}
+  - {name: left_hand_middle_1_joint, mode: position}
+  - {name: right_hand_thumb_0_joint, mode: position}
+  - {name: right_hand_thumb_1_joint, mode: position}
+  - {name: right_hand_thumb_2_joint, mode: position}
+  - {name: right_hand_index_0_joint, mode: position}
+  - {name: right_hand_index_1_joint, mode: position}
+  - {name: right_hand_middle_0_joint, mode: position}
+  - {name: right_hand_middle_1_joint, mode: position}
+
+policy:
+  type: pi05
+  policy_id: pi05_humanoiddojo
+  auto_start: false
+  instruction: ""
+  inference_mode: sync
+  device: cuda
+  compile_model: false
+  gradient_checkpointing: false
+  use_amp: true
+  n_action_steps: 10
+  num_inference_steps: 10
+  pretrained_path: ~/.PhyAgentOS/weights/humanoiddojo/pi05_apartment_v3_lerobot
+  tokenizer_path: ~/.PhyAgentOS/weights/humanoiddojo/pi05_apartment_v3_lerobot
+
+image_inputs:
+  image/ego_view: ego_view

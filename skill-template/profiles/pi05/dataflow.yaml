@@ -1,0 +1,62 @@
+nodes:
+  - id: gateway
+    path: ${FORGE_RUNTIME_BIN}/gateway
+    args: --config gateway.yaml
+    inputs:
+      tick: dora/timer/millis/50
+      benchmark_tool_in:
+        source: humanoiddojo_benchmark/tool_out
+        queue_size: 32
+      policy_tool_in:
+        source: policy/tool_out
+        queue_size: 32
+    outputs:
+      - tool_response
+      - benchmark_tool_out
+      - policy_tool_out
+
+  - id: humanoiddojo_benchmark
+    path: ${FORGE_RUNTIME_BIN}/humanoiddojo_benchmark
+    env:
+      BENCHMARK_CONFIG: benchmark.yaml
+      OMNI_KIT_ACCEPT_EULA: "YES"
+      MUJOCO_GL: egl
+    inputs:
+      tick: dora/timer/millis/1000
+      tool_in:
+        source: gateway/benchmark_tool_out
+        queue_size: 32
+      action:
+        source: policy/action
+        queue_size: 32
+    outputs:
+      - tool_out
+      - proprio_state
+      - image/ego_view
+      - policy_command
+      - benchmark_status
+      - benchmark_result
+
+  - id: policy
+    path: ${PAOS_SKILL_ROOT}/scripts/launch_policy.sh
+    args: infer --config policy.yaml
+    env:
+      HUMANOIDDOJO_PROFILE: pi05
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_XET: "1"
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+    inputs:
+      tick: dora/timer/millis/20
+      tool_in:
+        source: gateway/policy_tool_out
+        queue_size: 32
+      policy_command:
+        source: humanoiddojo_benchmark/policy_command
+        queue_size: 32
+      proprio_state: humanoiddojo_benchmark/proprio_state
+      image/ego_view: humanoiddojo_benchmark/image/ego_view
+    outputs:
+      - tool_out
+      - action
+      - policy_command_status

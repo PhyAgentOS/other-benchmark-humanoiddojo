@@ -1,0 +1,28 @@
+benchmark: humanoiddojo
+suite: apartment
+suites:
+  - apartment
+  - h01
+  - main40
+  - office
+  - retail
+  - industry
+  - blm
+  - elm
+  - clm
+  - smoke4
+serve: true
+state_preset: full46
+render_backend: isaac
+render_stride: 10
+init_states_per_task: 20
+num_runs: 1
+seed: 0
+max_steps: 9000
+max_total_episodes: 200
+max_max_steps: 9000
+policy_id: pi05_humanoiddojo
+camera_map:
+  image/ego_view: ego_view
+record_dir: results/videos
+result_dir: results
